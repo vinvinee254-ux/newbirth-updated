@@ -1,0 +1,127 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    /* Newbirth Institute brand: navy + gold + cream */
+    --background: 40 30% 98%;
+    --foreground: 222 47% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 12%;
+
+    /* Navy blue */
+    --primary: 222 60% 22%;
+    --primary-foreground: 40 40% 98%;
+    --primary-glow: 222 70% 35%;
+
+    /* Soft cream */
+    --secondary: 40 30% 94%;
+    --secondary-foreground: 222 47% 12%;
+
+    --muted: 40 20% 94%;
+    --muted-foreground: 222 15% 40%;
+
+    /* Gold accent */
+    --accent: 42 85% 52%;
+    --accent-foreground: 222 60% 15%;
+    --accent-glow: 45 95% 65%;
+
+    --destructive: 0 75% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 40 20% 88%;
+    --input: 40 20% 90%;
+    --ring: 42 85% 52%;
+
+    --radius: 0.75rem;
+
+    --gradient-hero: linear-gradient(135deg, hsl(222 60% 18%) 0%, hsl(222 70% 28%) 60%, hsl(222 55% 22%) 100%);
+    --gradient-gold: linear-gradient(135deg, hsl(42 85% 52%), hsl(45 95% 65%));
+    --gradient-overlay: linear-gradient(180deg, hsl(222 60% 12% / 0.85), hsl(222 60% 18% / 0.7));
+    --shadow-elegant: 0 20px 60px -20px hsl(222 60% 22% / 0.35);
+    --shadow-gold: 0 10px 40px -10px hsl(42 85% 52% / 0.45);
+    --shadow-card: 0 4px 24px -4px hsl(222 30% 20% / 0.08);
+
+    --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 222 50% 8%;
+    --foreground: 40 30% 96%;
+    --card: 222 47% 12%;
+    --card-foreground: 40 30% 96%;
+    --popover: 222 47% 12%;
+    --popover-foreground: 40 30% 96%;
+    --primary: 42 85% 55%;
+    --primary-foreground: 222 60% 12%;
+    --secondary: 222 30% 18%;
+    --secondary-foreground: 40 30% 96%;
+    --muted: 222 30% 16%;
+    --muted-foreground: 222 10% 65%;
+    --accent: 42 85% 55%;
+    --accent-foreground: 222 60% 12%;
+    --destructive: 0 75% 50%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 222 30% 20%;
+    --input: 222 30% 20%;
+    --ring: 42 85% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+  h1, h2, h3, h4 {
+    font-family: 'Playfair Display', serif;
+    @apply tracking-tight;
+  }
+}
+
+@layer utilities {
+  .bg-gradient-hero { background: var(--gradient-hero); }
+  .bg-gradient-gold { background: var(--gradient-gold); }
+  .shadow-elegant { box-shadow: var(--shadow-elegant); }
+  .shadow-gold { box-shadow: var(--shadow-gold); }
+  .shadow-card { box-shadow: var(--shadow-card); }
+  .transition-smooth { transition: var(--transition-smooth); }
+  .text-gold { color: hsl(var(--accent)); }
+  .animate-fade-in {
+    animation: fadeIn 0.8s cubic-bezier(0.4, 0, 0.2, 1) both;
+  }
+  .animate-slide-up {
+    animation: slideUp 0.7s cubic-bezier(0.4, 0, 0.2, 1) both;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
